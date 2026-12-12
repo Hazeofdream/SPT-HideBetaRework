@@ -10,7 +10,7 @@ using System.Reflection;
 
 namespace HideBetaRework
 {
-    [BepInPlugin("redlaser42.MainMenuCleaner", "MainMenuCleaner", "1.2.0")]  
+    [BepInPlugin("redlaser42.MainMenuCleaner", "MainMenuCleaner", "1.3.0")]  
     public class Plugin : BaseUnityPlugin
     {
         public static ManualLogSource LogSource;
