@@ -1,16 +1,10 @@
 using BepInEx;
 using BepInEx.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using HideBetaRework.Patches;
-using System.Reflection;
 
 namespace HideBetaRework
 {
-    [BepInPlugin("redlaser42.MainMenuCleaner", "MainMenuCleaner", "1.3.0")]  
+    [BepInPlugin("com.mainmenucleaner", "MainMenuCleaner", "1.3.0")]
     public class Plugin : BaseUnityPlugin
     {
         public static ManualLogSource LogSource;
@@ -22,6 +16,7 @@ namespace HideBetaRework
 
             new HideBetaReworkPatch().Enable();
             new HideVersionPatch().Enable();
+            new HideVersionRefreshPatch().Enable();
             //new HideTopGlowPatch().Enable();
             new HideGameModePatch().Enable();
         }
