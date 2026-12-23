@@ -1,16 +1,12 @@
 ﻿using HarmonyLib;
-using System.Collections;
 using System.Reflection;
 using EFT.UI;
-using UnityEngine;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace HideBetaRework.Patches
 {
     internal static class VersionLabelHider
     {
-        private static readonly FieldInfo LabelsField = AccessTools.Field(typeof(LocalizedText), "_labels");
-
         internal static void Hide(PreloaderUI preloaderUI)
         {
             LocalizedText versionLabel = preloaderUI?._alphaVersionLabel;
@@ -19,13 +15,18 @@ namespace HideBetaRework.Patches
                 return;
             }
 
-            if (LabelsField?.GetValue(versionLabel) is IEnumerable labels)
+            // The text is drawn by these TMP components, which aren't necessarily
+            // children of the LocalizedText's own GameObject. _labels is an
+            // Il2Cpp List, so index it rather than enumerating it as IEnumerable.
+            var labels = versionLabel._labels;
+            if (labels != null)
             {
-                foreach (object label in labels)
+                for (int i = 0; i < labels.Count; i++)
                 {
-                    if (label is Behaviour behaviour && behaviour != null)
+                    var label = labels[i];
+                    if (label != null)
                     {
-                        behaviour.enabled = false;
+                        label.enabled = false;
                     }
                 }
             }

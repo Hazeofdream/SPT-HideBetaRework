@@ -1,5 +1,4 @@
-
 /.vs
-/.vs
-obj/Debug/HideBetaRework.csproj.AssemblyReference.cache
 /obj
+/bin
+*.zip

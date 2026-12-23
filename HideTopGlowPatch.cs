@@ -3,7 +3,7 @@ using System.Reflection;
 using EFT.UI;
 using UnityEngine;
 using UnityEngine.UI;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace HideBetaRework.Patches
 {
@@ -17,7 +17,10 @@ namespace HideBetaRework.Patches
         [PatchPostfix]
         static void Postfix(Image imageToFadeIn)
         {
-            imageToFadeIn.color = new Color(0f, 0f, 0f, 1f);
+            if (imageToFadeIn != null)
+            {
+                imageToFadeIn.color = new Color(0f, 0f, 0f, 1f);
+            }
         }
     }
 }

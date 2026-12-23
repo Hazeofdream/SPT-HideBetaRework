@@ -1,10 +1,35 @@
 ﻿using HarmonyLib;
 using System.Reflection;
 using EFT.UI;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace HideBetaRework.Patches
 {
+    internal static class MenuScreenCleaner
+    {
+        internal static void Clean(MenuScreen menuScreen)
+        {
+            if (menuScreen == null)
+            {
+                return;
+            }
+
+            // Was _alphaWarningGameObject before 5.0.
+            var warning = menuScreen._warningGameObject;
+            if (warning != null)
+            {
+                warning.SetActive(false);
+            }
+
+            // Was _toggleGameModeButton before 5.0.
+            var gameModeButton = menuScreen._changeGameModeButton;
+            if (gameModeButton != null)
+            {
+                gameModeButton.gameObject.SetActive(false);
+            }
+        }
+    }
+
     internal class HideBetaReworkPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
@@ -15,7 +40,7 @@ namespace HideBetaRework.Patches
         [PatchPostfix]
         static void Postfix(MenuScreen __instance)
         {
-            __instance._alphaWarningGameObject.SetActive(false);
+            MenuScreenCleaner.Clean(__instance);
         }
     }
 }
