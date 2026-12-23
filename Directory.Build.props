@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Keep obj\ and bin\ out of the project folder entirely - everything
+    intermediate/output lives under %TEMP% instead. For SDK-style projects
+    BaseIntermediateOutputPath has to be set here, before the SDK props load.
+  -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(TEMP)\SptModBuilds\$(MSBuildProjectName)-5.0\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(TEMP)\SptModBuilds\$(MSBuildProjectName)-5.0\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

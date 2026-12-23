@@ -1,32 +1,69 @@
-﻿using HarmonyLib;
-using System;
-using System.Collections.Generic;
+using HarmonyLib;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using EFT;
-using System.Runtime.CompilerServices;
 using EFT.UI;
-using UnityEngine;
-using SPT.Core.Patches;
-using SPT.Reflection.Patching;
-using UnityEngine.UI;
-
-//this example patch will limit the number of jumps you can do to 3, and log whether or not your jump was successful
+using SPTushonka.Reflection.Patching;
 
 namespace HideBetaRework.Patches
 {
-    internal class HideVersionPatch : ModulePatch //we must inherit ModulePatch for our patch to work.
+    internal static class VersionLabelHider
+    {
+        internal static void Hide(PreloaderUI preloaderUI)
+        {
+            if (preloaderUI == null)
+            {
+                return;
+            }
+
+            LocalizedText versionLabel = preloaderUI._alphaVersionLabel;
+            if (versionLabel == null)
+            {
+                return;
+            }
+
+            // The text is drawn by these TMP components, which aren't necessarily
+            // children of the LocalizedText's own GameObject.
+            var labels = versionLabel._labels;
+            if (labels != null)
+            {
+                for (int i = 0; i < labels.Count; i++)
+                {
+                    var label = labels[i];
+                    if (label != null)
+                    {
+                        label.enabled = false;
+                    }
+                }
+            }
+
+            versionLabel.gameObject.SetActive(false);
+        }
+    }
+
+    internal class HideVersionPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(PreloaderUI), nameof(PreloaderUI.method_6));
+            return AccessTools.Method(typeof(PreloaderUI), nameof(PreloaderUI.Awake));
         }
 
         [PatchPostfix]
-        static void Postfix(PreloaderUI __instance, LocalizedText ____alphaVersionLabel)
+        static void Postfix(PreloaderUI __instance)
         {
-            ____alphaVersionLabel.gameObject.SetActive(false);
+            VersionLabelHider.Hide(__instance);
+        }
+    }
+
+    internal class HideVersionRefreshPatch : ModulePatch
+    {
+        protected override MethodBase GetTargetMethod()
+        {
+            return AccessTools.Method(typeof(PreloaderUI), nameof(PreloaderUI.RefreshCornerLabel));
+        }
+
+        [PatchPostfix]
+        static void Postfix(PreloaderUI __instance)
+        {
+            VersionLabelHider.Hide(__instance);
         }
     }
 }

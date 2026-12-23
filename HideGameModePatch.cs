@@ -1,30 +1,41 @@
-﻿using HarmonyLib;
-using System;
-using System.Collections.Generic;
+using HarmonyLib;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using EFT;
-using System.Runtime.CompilerServices;
 using EFT.UI;
-using UnityEngine;
-using SPT.Core.Patches;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace HideBetaRework.Patches
 {
+    // The PvE/PvP toggle is now MenuScreen._changeGameModeButton (EFT.UI.ChangeGameModeButton).
     internal class HideGameModePatch : ModulePatch
     {
-
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(MenuScreen), nameof(MenuScreen.method_3));
+            return AccessTools.Method(typeof(MenuScreen), nameof(MenuScreen.ChangeToReconnectionAvailable));
         }
 
         [PatchPostfix]
-        static void Postfix(MenuScreen __instance, ChangeGameModeButton ____toggleGameModeButton)
+        static void Postfix(MenuScreen __instance)
         {
-            ____toggleGameModeButton.gameObject.SetActive(false);
+            var button = __instance._changeGameModeButton;
+            if (button != null)
+            {
+                button.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    // ChangeGameModeButton.Show(EGameMode) can turn the button back on, so hide it after that too.
+    internal class HideGameModeButtonShowPatch : ModulePatch
+    {
+        protected override MethodBase GetTargetMethod()
+        {
+            return AccessTools.Method(typeof(ChangeGameModeButton), nameof(ChangeGameModeButton.Show));
+        }
+
+        [PatchPostfix]
+        static void Postfix(ChangeGameModeButton __instance)
+        {
+            __instance.gameObject.SetActive(false);
         }
     }
 }

@@ -1,30 +1,25 @@
 using BepInEx;
 using BepInEx.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using BepInEx.Unity.IL2CPP;
 using HideBetaRework.Patches;
-using System.Reflection;
 
 namespace HideBetaRework
 {
-    [BepInPlugin("redlaser42.MainMenuCleaner", "MainMenuCleaner", "1.0.0")]  
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin("com.mainmenucleaner", "MainMenuCleaner", "2.0.0")]
+    public class Plugin : BasePlugin
     {
         public static ManualLogSource LogSource;
 
-        private void Awake() //Awake() will run once when your plugin loads
+        public override void Load()
         {
-            LogSource = Logger;
+            LogSource = Log;
             LogSource.LogInfo("MainMenuCleaner loaded!");
 
-            new HideBetaReworkPatch().Enable();
             new HideVersionPatch().Enable();
+            new HideVersionRefreshPatch().Enable();
             //new HideTopGlowPatch().Enable();
             new HideGameModePatch().Enable();
-
+            new HideGameModeButtonShowPatch().Enable();
         }
     }
 }
